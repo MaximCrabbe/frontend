@@ -175,9 +175,17 @@ onMounted(() => {
 }
 
 @media (max-width: 600px) {
+  .podcasts-title {
+    gap: 0;
+  }
+
   .latest-episodes-link {
-    min-width: 36px;
-    padding-inline: 6px;
+    min-width: 32px;
+    padding-inline: 4px;
+  }
+
+  .latest-episodes-link :deep(.v-btn__prepend) {
+    margin-inline: 0;
   }
 
   .latest-episodes-label {
