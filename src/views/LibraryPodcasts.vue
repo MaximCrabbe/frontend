@@ -21,6 +21,23 @@
     :show-provider-filter="true"
     :show-genre-filter="true"
   >
+    <template #title>
+      <div class="podcasts-title">
+        <span class="min-w-0 truncate">{{ $t("podcasts") }}</span>
+        <v-btn
+          class="latest-episodes-link"
+          variant="text"
+          color="primary"
+          size="small"
+          prepend-icon="mdi-new-box"
+          :title="$t('latest_episodes')"
+          :aria-label="$t('latest_episodes')"
+          @click.stop="router.push({ name: 'podcasts-latest' })"
+        >
+          <span class="latest-episodes-label">{{ $t("latest_episodes") }}</span>
+        </v-btn>
+      </div>
+    </template>
     <template #empty>
       <LibraryEmptyState
         :media-type="MediaType.PODCAST"
@@ -55,11 +72,13 @@ import {
 import { store } from "@/plugins/store";
 import { ListPlus, Podcast } from "@lucide/vue";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 
 defineOptions({
   name: "Podcasts",
 });
 
+const router = useRouter();
 const updateAvailable = ref(false);
 const { total, setTotal, loadTotal } = useListingTotal(
   store.libraryPodcastsCount,
@@ -140,3 +159,29 @@ onMounted(() => {
   onBeforeUnmount(unsubSync);
 });
 </script>
+
+<style scoped>
+.podcasts-title {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.latest-episodes-link {
+  flex-shrink: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+@media (max-width: 600px) {
+  .latest-episodes-link {
+    min-width: 36px;
+    padding-inline: 6px;
+  }
+
+  .latest-episodes-label {
+    display: none;
+  }
+}
+</style>
